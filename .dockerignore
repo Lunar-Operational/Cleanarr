@@ -1,0 +1,12 @@
+.git
+.github
+.gitignore
+.claude
+data/
+*.md
+Dockerfile
+.dockerignore
+docker-compose*.yml
+*.exe
+*.test
+*.out

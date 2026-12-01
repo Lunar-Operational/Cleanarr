@@ -1,0 +1,36 @@
+# Copy to docker-compose.yml and edit. Join the same Docker network as
+# Sonarr/Radarr so the hostnames below resolve (see "networks" at the bottom).
+services:
+  arr-reaper:
+    build: .
+    image: arr-reaper:latest
+    container_name: arr-reaper
+    restart: unless-stopped
+    # ./data must be writable by uid 65532:  mkdir -p data && chown 65532:65532 data
+    volumes:
+      - ./data:/data
+    environment:
+      SONARR_URL: http://sonarr:8989
+      SONARR_API_KEY: changeme
+      RADARR_URL: http://radarr:7878
+      RADARR_API_KEY: changeme
+      DRY_RUN: "true"             # keep true until you have reviewed the logs
+      INTERVAL: 2h
+      GRACE_PERIOD: 24h
+      REQUIRE_LIST_TAG: "false"
+      LIST_TAGS: anilist,mal,trakt
+      EXCLUDE_TAGS: keep
+      MAX_DELETIONS_PER_RUN: "50"
+      LOG_LEVEL: info
+      LOG_FORMAT: text
+      HTTP_TIMEOUT: 30s
+      RUN_ON_START: "true"
+      STATE_FILE: /data/state.json
+    networks:
+      - arr
+
+networks:
+  arr:
+    # Replace with the network your Sonarr/Radarr containers use.
+    external: true
+    name: arr
